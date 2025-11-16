@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Print Layout Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>Print Layout Manager</h1>
+      <p class="subtitle">Управление раскладкой принтов</p>
+    </div>
+
+    <!-- File Upload Section -->
+    <div class="section">
+      <h2>1. Загрузка таблицы</h2>
+      <div class="upload-area">
+        <button id="loadXlsxBtn" class="btn btn-primary">
+          <span class="icon">📁</span> Загрузить XLSX
+        </button>
+        <span id="fileStatus" class="file-status">Файл не загружен</span>
+      </div>
+      <div id="fileInfo" class="file-info" style="display: none;">
+        <p><strong>Файл:</strong> <span id="fileName"></span></p>
+        <p><strong>Записей:</strong> <span id="recordCount"></span></p>
+      </div>
+    </div>
+
+    <!-- Layout Script Section -->
+    <div class="section">
+      <h2>2. Раскладка принтов</h2>
+      <div class="layout-controls">
+        <button id="runLayoutBtn" class="btn btn-secondary" disabled>
+          <span class="icon">🔨</span> Запустить раскладку
+        </button>
+        <div class="layout-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="useSPB" />
+            <span>Режим SPB (420mm)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="useScaling" checked />
+            <span>Масштабирование</span>
+          </label>
+          <div class="slider-container">
+            <label>Уровень оптимизации: <span id="gaLevelValue">0</span></label>
+            <input type="range" id="gaLevel" min="0" max="4" value="0" step="1" />
+            <div class="slider-labels">
+              <span>Быстро</span>
+              <span>Ультра</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prints List Section -->
+    <div class="section">
+      <h2>3. Список принтов</h2>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по артикулу или размеру..." />
+        <button id="clearSearchBtn" class="btn-icon">✕</button>
+      </div>
+      <div id="printsList" class="prints-list">
+        <div class="empty-state">
+          <p>Загрузите таблицу для отображения принтов</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span id="statusText">Готов к работе</span>
+    </div>
+  </div>
+
+  <script src="xlsxReader.js"></script>
+  <script src="layoutManager.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
